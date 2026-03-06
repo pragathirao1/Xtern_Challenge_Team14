@@ -1,0 +1,1178 @@
+[
+  {
+    "fault_code": 2147,
+    "sub_code": 2,
+    "description": "Rail pressure below minimum threshold at idle",
+    "fault_family": "Fuel System",
+    "severity": "high",
+    "notes": "Commonly caused by pump wear or supply-side restriction. Injector leakback must be ruled out early.",
+    "common_causes": [
+      "High-pressure pump wear or failure",
+      "Leaking injector or rail fitting",
+      "Restricted fuel filter or supply line"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-2147-01",
+        "title": "Measure rail pressure at idle and under load",
+        "description": "Use service tool to read live rail pressure at idle and at rated load. Record both values.",
+        "why_it_matters": "Rail pressure below the commanded setpoint confirms the pump cannot build adequate pressure, which is the primary failure mode for this code.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Rail pressure meets commanded setpoint within 5% at idle and load.",
+        "expected_abnormal_hint": "Rail pressure is consistently below commanded setpoint or drops under load.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-2147-02",
+        "title": "Check fuel supply pressure at filter inlet",
+        "description": "Install a gauge at the low-pressure supply inlet to the high-pressure pump. Check for restriction.",
+        "why_it_matters": "Low supply pressure starves the high-pressure pump before it can build rail pressure, making this a quick go/no-go test to separate supply-side from pump-side failures.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Supply pressure is within the specified low-pressure range.",
+        "expected_abnormal_hint": "Supply pressure is below minimum, indicating a restriction or lift pump issue.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-2147-03",
+        "title": "Inspect rail and injector connections for external leaks",
+        "description": "Visually inspect high-pressure rail fittings, injector inlet connectors, and return lines for fuel weeping or staining.",
+        "why_it_matters": "An external leak causes rail pressure loss without pump or supply issues, and rules out the need for pump replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No fuel staining or weeping found at any connection point.",
+        "expected_abnormal_hint": "Fuel staining or active weeping found at one or more fittings.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-2147-04",
+        "title": "Review injector balance / contribution test results",
+        "description": "Run the injector contribution test via service tool and record per-cylinder fuel delivery deviation.",
+        "why_it_matters": "A single injector with excessive leakback can drop system rail pressure without affecting the pump or supply, and will show as an outlier in the contribution test.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All cylinders within the specified contribution balance range.",
+        "expected_abnormal_hint": "One or more cylinders show high leakback or low contribution outside tolerance.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["High-pressure fuel pump", "Fuel rail assembly", "Fuel filter"]
+  },
+  {
+    "fault_code": 3082,
+    "sub_code": 5,
+    "description": "Fuel delivery rate deviation from commanded",
+    "fault_family": "Fuel System",
+    "severity": "medium",
+    "notes": "Often caused by a sticking metering valve or contaminated fuel. Always sample fuel quality before replacing metering valve.",
+    "common_causes": [
+      "Faulty fuel metering valve",
+      "Low fuel supply pressure",
+      "Contaminated or degraded fuel"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-3082-01",
+        "title": "Verify fuel supply pressure and flow rate",
+        "description": "Measure supply pressure and flow at the lift pump outlet under operating conditions.",
+        "why_it_matters": "Insufficient supply pressure is the most common upstream cause of metering deviation and rules out the metering valve itself as the root cause.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Supply pressure and flow meet specification.",
+        "expected_abnormal_hint": "Supply pressure or flow is below specification.",
+        "impact_rules": { "normal": -0.07, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-3082-02",
+        "title": "Check fuel quality and water content",
+        "description": "Draw a fuel sample from the primary filter housing and visually check for water, sediment, or discolouration. Use a test strip if available.",
+        "why_it_matters": "Contaminated fuel can damage the metering valve seat and cause delivery irregularity; replacing the valve without treating the fuel source will cause repeat failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Fuel is clear, clean, and water-free.",
+        "expected_abnormal_hint": "Water globules, sediment, or discolouration present in sample.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-3082-03",
+        "title": "Inspect metering valve operation via service tool",
+        "description": "Command the metering valve to specific positions using the service tool and observe actual vs commanded position feedback.",
+        "why_it_matters": "A metering valve that does not track commands confirms an actuator or mechanical fault, directly supporting metering valve replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Valve position tracks commanded value accurately.",
+        "expected_abnormal_hint": "Valve sticks, does not respond, or lags behind commanded position.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.10, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-3082-04",
+        "title": "Compare commanded vs actual fuel delivery rate",
+        "description": "Log commanded and actual delivery rate over a full duty cycle using service tool data capture.",
+        "why_it_matters": "A consistent offset between commanded and actual delivery confirms a calibration or mechanical fault rather than an intermittent sensor glitch.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Actual delivery stays within ±5% of commanded rate.",
+        "expected_abnormal_hint": "Persistent offset or erratic deviation between commanded and actual delivery.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Fuel metering valve", "Supply pump", "Fuel water separator"]
+  },
+  {
+    "fault_code": 4214,
+    "sub_code": 1,
+    "description": "Charge air pressure below expected at full load",
+    "fault_family": "Air Intake / Turbo",
+    "severity": "high",
+    "notes": "Inspect charge air cooler hoses before condemning the turbocharger. A boost leak is far more common than turbo failure.",
+    "common_causes": [
+      "Boost leak in charge air cooler piping",
+      "Wastegate actuator malfunction",
+      "Turbo compressor wear or damage"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-4214-01",
+        "title": "Measure boost pressure under operating load",
+        "description": "Using service tool live data, record boost pressure (intake manifold pressure above atmospheric) at full rated load or during a road test.",
+        "why_it_matters": "Confirming low boost under load separates a real airflow deficiency from a sensor-only fault, and is the primary diagnostic trigger for this code.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Boost pressure is within 10% of the expected value at rated load.",
+        "expected_abnormal_hint": "Boost pressure is significantly below expected or collapses under load.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-4214-02",
+        "title": "Inspect charge air cooler hoses and clamps for boost leaks",
+        "description": "Pressurize the charge air system and inspect all hose connections, clamps, and the CAC inlet/outlet for leaks. Listen for hissing or check with soap solution.",
+        "why_it_matters": "A small boost leak under pressure is often invisible at idle and only becomes significant under load, making it the most commonly missed cause of low boost codes.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No leaks found under pressure; all clamps are properly seated.",
+        "expected_abnormal_hint": "Leak detected at hose connection, clamp, or CAC fitting.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-4214-03",
+        "title": "Check turbo wastegate actuator movement and response",
+        "description": "Visually inspect the wastegate rod and actuator for free movement. Command the wastegate via service tool and verify it responds correctly.",
+        "why_it_matters": "A stuck-open wastegate bypasses exhaust energy away from the turbine wheel, causing low boost even when the turbo itself is mechanically sound.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Wastegate moves freely and responds to commanded position.",
+        "expected_abnormal_hint": "Wastegate is stuck, corroded, or does not respond to commands.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-4214-04",
+        "title": "Inspect turbo compressor wheel for damage or wear",
+        "description": "Remove the intake duct and visually inspect the compressor wheel for blade tip damage, rubbing, or excessive shaft play.",
+        "why_it_matters": "Compressor blade damage directly reduces air compression efficiency and confirms the turbocharger must be replaced rather than adjusted.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Compressor wheel blades are intact; shaft has acceptable axial and radial play.",
+        "expected_abnormal_hint": "Blade damage, rub marks on housing, or excessive shaft movement found.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Turbocharger assembly", "Charge air cooler hose", "Wastegate actuator"]
+  },
+  {
+    "fault_code": 4389,
+    "sub_code": 7,
+    "description": "Intake manifold pressure sensor out of range",
+    "fault_family": "Air Intake / Turbo",
+    "severity": "medium",
+    "notes": "Sensor wiring faults are the most common cause. Confirm wiring integrity before replacing the sensor.",
+    "common_causes": [
+      "Sensor wiring or connector fault",
+      "Sensor drift or failure",
+      "Manifold pressure tap blocked"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-4389-01",
+        "title": "Compare sensor reading to a known-good or secondary sensor",
+        "description": "At key-on with engine off, the MAP sensor should read close to barometric pressure. Compare the reading to a barometric reference or a second sensor if available.",
+        "why_it_matters": "A significant offset from atmospheric pressure at engine-off confirms the sensor has drifted or failed, eliminating wiring as the primary suspect.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Sensor reads within ±3% of barometric reference at engine-off.",
+        "expected_abnormal_hint": "Sensor reads significantly high or low compared to barometric reference.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-4389-02",
+        "title": "Inspect sensor wiring, connector, and terminals",
+        "description": "Check the harness from the ECM pin to the sensor connector for chafing, breaks, and corrosion. Inspect terminal seating and apply connector spray.",
+        "why_it_matters": "An intermittent open or short in the wiring can produce the same out-of-range signal as a failed sensor, so wiring must be confirmed good before condemning the sensor.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Wiring and connector are intact, clean, and properly seated.",
+        "expected_abnormal_hint": "Chafing, corrosion, broken terminals, or unseated connector found.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-4389-03",
+        "title": "Check manifold pressure tap for blockage",
+        "description": "Inspect the sensor port in the intake manifold and the hose or fitting to the sensor for soot, carbon, or oil accumulation.",
+        "why_it_matters": "A blocked pressure tap isolates the sensor from actual manifold pressure, causing a false low reading that mimics sensor failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Port and hose are clear with no obstruction.",
+        "expected_abnormal_hint": "Carbon, oil, or soot blocking the port or hose.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-4389-04",
+        "title": "Verify sensor reference voltage and signal output",
+        "description": "Measure supply voltage (typically 5 V) and signal output at the sensor connector using a multimeter or scope.",
+        "why_it_matters": "If reference voltage is correct and signal is still out of range, the sensor itself is faulty; if reference voltage is absent, the ECM or wiring is the issue.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "5 V reference present; signal output is within the valid voltage range for current pressure.",
+        "expected_abnormal_hint": "Missing reference voltage or signal voltage is outside the valid sensor range.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Intake manifold pressure sensor", "Sensor harness"]
+  },
+  {
+    "fault_code": 5214,
+    "sub_code": 3,
+    "description": "Turbocharger boost pressure below expected threshold",
+    "fault_family": "Air Intake / Turbo",
+    "severity": "high",
+    "notes": "Similar to 4214/1 but specifically triggered by the ECM boost setpoint deviation at part-load. Check the VGT vane control before condemning the turbo.",
+    "common_causes": [
+      "Charge air cooler leak",
+      "Wastegate stuck open",
+      "Compressor inlet restriction"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-5214-01",
+        "title": "Measure boost pressure under load",
+        "description": "Record actual vs commanded boost pressure at part-load and rated load using service tool data capture.",
+        "why_it_matters": "Quantifying the gap between commanded and actual boost confirms the severity and isolates whether the deficit is consistent or load-dependent.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Actual boost tracks commanded within 10% across load range.",
+        "expected_abnormal_hint": "Actual boost is consistently below commanded or diverges significantly at higher loads.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-5214-02",
+        "title": "Inspect charge air cooler for leaks",
+        "description": "Pressure-test the CAC system from the turbo outlet to the intake manifold and check all hose clamps, intercooler end tanks, and welds.",
+        "why_it_matters": "A CAC or charge air pipe leak bleeds off boost before it reaches the intake manifold, causing below-threshold readings without any turbo fault.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "System holds pressure; no leaks detected.",
+        "expected_abnormal_hint": "Pressure drop observed or audible/visible leak found.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-5214-03",
+        "title": "Check wastegate operation",
+        "description": "Command the wastegate fully closed and open via service tool and verify actuator rod movement and position feedback.",
+        "why_it_matters": "A stuck-open wastegate reduces turbine energy recovery and is a primary cause of low boost that is often confused with a failed turbo.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Wastegate moves from fully closed to fully open and actuator feedback matches command.",
+        "expected_abnormal_hint": "Wastegate is stuck in one position or actuator feedback does not match commanded position.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-5214-04",
+        "title": "Inspect air filter and intake duct for restriction",
+        "description": "Check air filter restriction indicator and inspect intake ducting from filter to turbo for collapse, blockage, or damage.",
+        "why_it_matters": "A restricted air intake reduces the mass airflow into the compressor, limiting the turbo's ability to build target boost even if the turbo itself is in good condition.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Air filter is clean; intake ducting is clear and undamaged.",
+        "expected_abnormal_hint": "Filter restriction indicator tripped or obstruction/damage found in intake path.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Turbocharger assembly", "Charge air cooler", "Wastegate actuator"]
+  },
+  {
+    "fault_code": 5512,
+    "sub_code": 0,
+    "description": "DPF soot load above regeneration threshold",
+    "fault_family": "Exhaust Aftertreatment",
+    "severity": "high",
+    "notes": "Attempt a forced regen cycle first. If it fails or soot load does not decrease, proceed to physical inspection.",
+    "common_causes": [
+      "Frequent short trips preventing passive regen",
+      "Exhaust temperature too low for passive regen",
+      "Failed or incomplete active regen"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-5512-01",
+        "title": "Read DPF soot load percentage and differential pressure",
+        "description": "Use service tool to read current DPF soot load % and the DPF pressure differential (inlet vs outlet delta-P). Record values.",
+        "why_it_matters": "The soot load % confirms the fault is real (not a sensor error) and the delta-P value calibrates how severe the loading is before recommending a forced regen or replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Soot load is below regen threshold; delta-P is within normal operating range.",
+        "expected_abnormal_hint": "Soot load exceeds regen trigger threshold or delta-P is above maximum limit.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-5512-02",
+        "title": "Check exhaust temperature profile during regen attempt",
+        "description": "Monitor upstream and downstream DPF temperatures during an attempted active regeneration cycle.",
+        "why_it_matters": "If upstream temperature rises but downstream does not, soot is combusting (regen is working). If neither rises, the dosing system or ignition source is at fault.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Both upstream and downstream temperatures rise to regen levels and DPF cools normally post-regen.",
+        "expected_abnormal_hint": "Temperatures do not reach regen levels, or only one probe responds as expected.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-5512-03",
+        "title": "Verify regen enable conditions and history",
+        "description": "Check service tool for regen inhibit flags, last successful regen timestamp, and ambient condition inhibits.",
+        "why_it_matters": "Regen inhibit flags (parking brake not set, low speed, low coolant temp) can prevent passive and active regen from completing, leading to progressive DPF loading.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No active inhibit flags; last successful regen within acceptable interval.",
+        "expected_abnormal_hint": "Active inhibit flags present or last successful regen timestamp is excessively old.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-5512-04",
+        "title": "Inspect for exhaust leaks upstream of DPF",
+        "description": "Inspect exhaust manifold, turbo outlet, and exhaust piping upstream of the DPF for leaks or loose joints.",
+        "why_it_matters": "An exhaust leak upstream reduces the exhaust mass flow and temperature entering the DPF, preventing passive regen and causing DPF loading over time.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No leaks or discolouration found in the upstream exhaust path.",
+        "expected_abnormal_hint": "Soot discolouration, gas staining, or audible leak found upstream of DPF.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["DPF assembly", "Exhaust temperature sensor", "Forced regen service kit"]
+  },
+  {
+    "fault_code": 5598,
+    "sub_code": 4,
+    "description": "NOx sensor signal implausible or out of range",
+    "fault_family": "Exhaust Aftertreatment",
+    "severity": "medium",
+    "notes": "NOx sensors have limited service life. Always check heater diagnostics before replacing, as heater failure causes signal errors.",
+    "common_causes": [
+      "Sensor aging or contamination",
+      "Wiring or connector fault",
+      "Exhaust leak affecting reading"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-5598-01",
+        "title": "Compare NOx reading to expected value or second sensor",
+        "description": "At idle and under load, compare the suspect NOx sensor reading to expected ranges. If two NOx sensors are fitted, compare their relative values.",
+        "why_it_matters": "An implausible NOx reading that does not correlate with engine operating conditions confirms sensor failure rather than an actual NOx spike.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Sensor reading is plausible for current engine load and correlates with second sensor if fitted.",
+        "expected_abnormal_hint": "Reading is stuck, pegged at maximum, or wildly inconsistent with engine operating conditions.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-5598-02",
+        "title": "Inspect sensor wiring and connector for corrosion or damage",
+        "description": "Examine the sensor harness from the ECM connector to the NOx sensor body for chafing, heat damage, moisture intrusion, and terminal corrosion.",
+        "why_it_matters": "Heat-damaged wiring near the exhaust is a common cause of intermittent signal faults that clear after cool-down, masking the real problem.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Wiring is intact, insulation undamaged, and connector terminals are clean and seated.",
+        "expected_abnormal_hint": "Chafing, melted insulation, moisture in connector, or corroded terminals found.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-5598-03",
+        "title": "Check for exhaust leaks near the NOx sensor location",
+        "description": "Inspect the exhaust pipe, gaskets, and clamps within 30 cm of the NOx sensor for leaks that could introduce ambient air into the exhaust stream.",
+        "why_it_matters": "An exhaust leak dilutes the exhaust gas near the sensor, causing artificially low NOx readings that trigger implausibility faults.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No leaks found near the sensor location.",
+        "expected_abnormal_hint": "Soot deposits, gasket blow-by, or clamp leak found near sensor.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-5598-04",
+        "title": "Run sensor heater and signal diagnostics via service tool",
+        "description": "Use service tool to run NOx sensor self-test, check heater current, and review signal voltage trace.",
+        "why_it_matters": "A failed heater prevents the sensor from reaching operating temperature, causing false out-of-range readings that mimic sensor element failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Heater current is within spec and sensor passes self-test.",
+        "expected_abnormal_hint": "Heater current is absent or out of range; sensor fails self-test.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["NOx sensor", "Sensor harness"]
+  },
+  {
+    "fault_code": 5722,
+    "sub_code": 11,
+    "description": "SCR catalyst efficiency below threshold",
+    "fault_family": "Exhaust Aftertreatment",
+    "severity": "high",
+    "notes": "Verify DEF quality and dosing before condemning the catalyst. Contaminated DEF is the leading cause of SCR efficiency loss.",
+    "common_causes": [
+      "DEF dosing valve or injector fault",
+      "Low or contaminated DEF",
+      "Catalyst degradation or contamination"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-5722-01",
+        "title": "Verify DEF level and quality",
+        "description": "Check the DEF tank level and draw a sample. Visually inspect for contamination (oil, fuel, or water). Use a refractometer if available to verify urea concentration.",
+        "why_it_matters": "Contaminated or diluted DEF is the single most common cause of SCR efficiency failure and must be ruled out before any other diagnosis.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "DEF is clear, odourless, and urea concentration is within 32.5% ± 1.5%.",
+        "expected_abnormal_hint": "DEF is discoloured, cloudy, or concentration is outside the acceptable range.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-5722-02",
+        "title": "Check DEF dosing rate and system pressure",
+        "description": "Use service tool to read actual DEF dosing rate and supply pressure during a loaded drive cycle.",
+        "why_it_matters": "An incorrect dosing rate — either under-dosing or over-dosing — will reduce NOx conversion efficiency even with a healthy catalyst and good DEF quality.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Dosing rate and pressure are within specification during steady-load operation.",
+        "expected_abnormal_hint": "Dosing rate deviates significantly from commanded value or pressure is outside range.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-5722-03",
+        "title": "Inspect SCR catalyst condition and substrate",
+        "description": "Inspect the SCR catalyst for physical damage, contamination by oil or fuel, and excessive heat discolouration of the housing.",
+        "why_it_matters": "Oil or fuel contamination of the catalyst bricks permanently poisons the precious metal coating, reducing NOx conversion efficiency irreversibly.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Catalyst housing shows normal heat pattern; no contamination visible.",
+        "expected_abnormal_hint": "Oil staining, fuel contamination, or severe overtemperature discolouration found.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-5722-04",
+        "title": "Review NOx conversion efficiency data over recent drive cycles",
+        "description": "Pull NOx inlet vs outlet data from recent drive cycles using service tool and calculate average conversion efficiency.",
+        "why_it_matters": "A progressive efficiency decline over multiple cycles points to catalyst degradation, while a sudden drop more often indicates a DEF or dosing event.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "NOx conversion efficiency is above the minimum threshold across recent cycles.",
+        "expected_abnormal_hint": "Efficiency is consistently below threshold or shows a step-change decline.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["DEF dosing module", "SCR catalyst", "DEF quality sensor"]
+  },
+  {
+    "fault_code": 6133,
+    "sub_code": 6,
+    "description": "Coolant temperature above normal operating range",
+    "fault_family": "Cooling System",
+    "severity": "critical",
+    "notes": "Do not operate the engine until the overtemperature cause is identified. Risk of head gasket failure or internal damage if ignored.",
+    "common_causes": [
+      "Coolant leak or low level",
+      "Thermostat stuck closed",
+      "Radiator or charge air cooler blockage"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-6133-01",
+        "title": "Verify coolant level and condition",
+        "description": "With engine cold, check the coolant level at the degas bottle and the radiator cap. Inspect coolant colour and smell for signs of combustion gas contamination.",
+        "why_it_matters": "Low coolant level is the fastest cause of overtemperature and is immediately correctable. Combustion gas in coolant indicates a failed head gasket requiring escalation.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Coolant level is at the MAX mark; coolant is clean with no combustion odour.",
+        "expected_abnormal_hint": "Level is below MIN, coolant has oily sheen, or smells of combustion gases.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.07 }
+      },
+      {
+        "id": "CHK-6133-02",
+        "title": "Check thermostat opening behaviour",
+        "description": "Monitor coolant temperature at the thermostat housing outlet with an infrared thermometer as the engine warms up. The thermostat should begin to open at its rated temperature.",
+        "why_it_matters": "A thermostat stuck closed prevents coolant from circulating through the radiator, causing rapid overtemperature even with sufficient coolant level.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Thermostat outlet temperature rises once rated opening temperature is reached.",
+        "expected_abnormal_hint": "No temperature rise at thermostat outlet even when engine is well above thermostat rating.",
+        "impact_rules": { "normal": -0.07, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-6133-03",
+        "title": "Inspect radiator and CAC for external blockage",
+        "description": "Inspect the radiator and charge air cooler core externally for mud, debris, or bent fins that would restrict airflow.",
+        "why_it_matters": "External blockage of the radiator reduces heat rejection capacity. In high ambient temperatures, even a partially blocked radiator can cause overtemperature under sustained load.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Radiator and CAC cores are clean and fins are undamaged.",
+        "expected_abnormal_hint": "Significant debris buildup or fin damage found reducing airflow area.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-6133-04",
+        "title": "Pressure-test cooling system for leaks",
+        "description": "With engine cold, apply a pressure test to the cooling system using a radiator pressure tester and hold pressure for 15 minutes while checking for external leaks.",
+        "why_it_matters": "A small coolant leak that evaporates on the hot engine surface is invisible without a pressure test, yet can reduce coolant level sufficiently to cause overtemperature.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "System holds pressure for 15 minutes with no observable pressure drop.",
+        "expected_abnormal_hint": "System loses pressure or visible leak found during pressure hold.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      }
+    ],
+    "related_parts": ["Thermostat", "Radiator", "Coolant temperature sensor"]
+  },
+  {
+    "fault_code": 6291,
+    "sub_code": 2,
+    "description": "Coolant level sensor low or open circuit",
+    "fault_family": "Cooling System",
+    "severity": "medium",
+    "notes": "Always physically verify coolant level before condemning the sensor. A real low-coolant condition must be investigated for a leak source.",
+    "common_causes": [
+      "Actual low coolant level",
+      "Faulty level sensor",
+      "Wiring or connector issue"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-6291-01",
+        "title": "Physically verify coolant level at reservoir and radiator",
+        "description": "With engine cold, check the coolant level at the degas bottle or overflow reservoir and at the radiator filler neck.",
+        "why_it_matters": "If coolant is genuinely low, the fault is valid and a leak source must be found rather than replacing a working sensor.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Coolant is at the correct level in both the reservoir and radiator.",
+        "expected_abnormal_hint": "Coolant is below MIN at the reservoir or radiator is not full to the neck.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-6291-02",
+        "title": "Test level sensor resistance or signal",
+        "description": "Disconnect the level sensor and measure its resistance or voltage signal. Compare to specification for a full and empty level.",
+        "why_it_matters": "Confirms whether the sensor itself is faulty, allowing replacement without affecting coolant level or chasing a wiring fault unnecessarily.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Sensor resistance / signal output is within specification for current coolant level.",
+        "expected_abnormal_hint": "Sensor reads open circuit, short, or out-of-range at a known good coolant level.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-6291-03",
+        "title": "Inspect wiring and connector to level sensor",
+        "description": "Trace the harness from the sensor to the ECM connector and inspect for corrosion, damage, or loose terminals.",
+        "why_it_matters": "A broken wire or corroded connector can create an open-circuit signal that mimics a failed sensor, requiring a simple repair rather than sensor replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Wiring is undamaged and connector is clean and fully seated.",
+        "expected_abnormal_hint": "Corrosion, damaged insulation, or unseated terminal found in harness.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-6291-04",
+        "title": "Check for coolant leaks at hoses, fittings, and water pump",
+        "description": "Inspect all coolant hoses, clamps, the water pump weep hole, and heater core connections for evidence of seepage.",
+        "why_it_matters": "If coolant is genuinely low, identifying and correcting the leak source is essential to prevent recurrence and avoid overtemperature damage.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No coolant seepage or staining found at any inspection point.",
+        "expected_abnormal_hint": "Coolant staining, weeping, or active drip found at one or more locations.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Coolant level sensor", "Coolant reservoir"]
+  },
+  {
+    "fault_code": 6418,
+    "sub_code": 9,
+    "description": "Engine oil pressure below minimum at idle",
+    "fault_family": "Engine Protection",
+    "severity": "critical",
+    "notes": "Do not run the engine if oil pressure is confirmed low. Risk of bearing damage. Verify with a mechanical gauge before any further diagnostic steps.",
+    "common_causes": [
+      "Low oil level or wrong viscosity",
+      "Oil pump wear or failure",
+      "Bearing wear or internal oil leak"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-6418-01",
+        "title": "Verify oil level and condition on the dipstick",
+        "description": "Check the oil level on the dipstick and inspect the oil condition — colour, viscosity, and presence of metallic sheen or coolant contamination.",
+        "why_it_matters": "Low oil level or incorrect viscosity is the most common and most easily corrected cause of low oil pressure and must be ruled out before any other checks.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Oil level is between MIN and MAX; oil is clean with correct viscosity and no contamination.",
+        "expected_abnormal_hint": "Oil is below MIN, milky (coolant contamination), or has metallic particles.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.07 }
+      },
+      {
+        "id": "CHK-6418-02",
+        "title": "Measure oil pressure with a mechanical gauge",
+        "description": "Install a calibrated mechanical oil pressure gauge at the main gallery port and measure pressure at idle and at 1200 rpm.",
+        "why_it_matters": "Confirms whether the low pressure reading is real or a sensor fault. If a mechanical gauge confirms low pressure, an internal engine or pump fault exists.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Mechanical gauge confirms oil pressure is within the specified range at idle and 1200 rpm.",
+        "expected_abnormal_hint": "Mechanical gauge confirms low oil pressure, ruling out a sensor error.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.13, "inconclusive": -0.03, "not_checked": -0.07 }
+      },
+      {
+        "id": "CHK-6418-03",
+        "title": "Check for external oil leaks",
+        "description": "Inspect the engine exterior, sump gasket, valve cover, front and rear crankshaft seals, and oil cooler lines for active oil leaks.",
+        "why_it_matters": "A significant external leak can lower the oil level rapidly under load, causing low-pressure events that are intermittent on a cold engine but consistent when hot.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No oil staining or active leaks found on the engine exterior.",
+        "expected_abnormal_hint": "Oil staining or active drips found at one or more seals or gaskets.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-6418-04",
+        "title": "Review oil pressure at various engine speeds",
+        "description": "Log oil pressure from idle through 1000, 1200, and rated RPM using service tool data capture.",
+        "why_it_matters": "Oil pressure that is low only at idle but normalises at higher RPM points to pump wear rather than bearing failure, significantly changing the repair scope.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Oil pressure increases appropriately with RPM and meets specification at all speeds.",
+        "expected_abnormal_hint": "Oil pressure remains low across all RPM ranges or drops off under load.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Oil pump", "Oil pressure sensor", "Oil cooler"]
+  },
+  {
+    "fault_code": 6523,
+    "sub_code": 1,
+    "description": "Crankshaft position sensor signal intermittent",
+    "fault_family": "Electrical Sensors",
+    "severity": "high",
+    "notes": "Intermittent CKP faults often cause hard starting or random stalls. Inspect tone wheel carefully for damage before replacing the sensor.",
+    "common_causes": [
+      "Sensor air gap or alignment out of specification",
+      "Wiring or connector fault",
+      "Sensor or tone wheel damage"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-6523-01",
+        "title": "Check sensor mounting and air gap",
+        "description": "Measure the clearance between the CKP sensor tip and the tone wheel using a feeler gauge. Confirm sensor is fully seated and mounting bolt is torqued.",
+        "why_it_matters": "An incorrect air gap weakens the magnetic signal from the tone wheel, causing the ECM to misread or miss crankshaft position pulses, triggering intermittent faults.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Air gap is within specification; sensor is fully seated and secure.",
+        "expected_abnormal_hint": "Air gap is outside specification or sensor is loose in its mount.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-6523-02",
+        "title": "Inspect tone wheel for damage, debris, or missing teeth",
+        "description": "With the sensor removed, inspect the tone wheel surface for cracked, missing, or damaged teeth, and for metallic debris lodged between teeth.",
+        "why_it_matters": "A damaged or contaminated tone wheel produces an irregular signal waveform that mimics a failing sensor, and replacing the sensor will not resolve the fault.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All tone wheel teeth are intact and the surface is clean.",
+        "expected_abnormal_hint": "Damaged or missing teeth, or metallic debris embedded in the tone wheel.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-6523-03",
+        "title": "Test sensor signal with oscilloscope or service tool",
+        "description": "Crank or run the engine and capture the CKP sensor waveform using an oscilloscope. Check for consistent amplitude, clean edges, and correct pattern.",
+        "why_it_matters": "The waveform directly shows whether the sensor is producing a clean signal. A dropout or irregular pattern at speed confirms the sensor or tone wheel is the fault source.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Waveform shows consistent amplitude, clean rising/falling edges, and correct tooth count pattern.",
+        "expected_abnormal_hint": "Dropouts, missing pulses, irregular amplitude, or noisy signal visible in waveform.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.10, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-6523-04",
+        "title": "Verify sensor wiring and connector integrity",
+        "description": "Trace the CKP harness from the sensor to the ECM and check for chafing against moving parts, heat damage, and connector pin retention.",
+        "why_it_matters": "Wiring that intermittently opens under vibration creates the same signal dropout as a failing sensor, making a wire repair far cheaper than unnecessary sensor replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Harness is routed clear of moving parts, insulation is intact, and connector pins are fully seated.",
+        "expected_abnormal_hint": "Chafing, heat damage, loose pins, or evidence of vibration wear found in harness.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Crankshaft position sensor", "Sensor harness"]
+  },
+  {
+    "fault_code": 6687,
+    "sub_code": 14,
+    "description": "Camshaft position sensor out of sync with crankshaft",
+    "fault_family": "Electrical Sensors",
+    "severity": "high",
+    "notes": "Cam/crank synchronisation faults often co-occur. Check timing chain or belt stretch before replacing sensors.",
+    "common_causes": [
+      "Timing chain or belt stretch or jumped",
+      "Sensor fault or misalignment",
+      "Wiring or connector issue"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-6687-01",
+        "title": "Verify timing alignment using service tool",
+        "description": "Use the service tool to view the cam/crank offset value. Compare to specification. On applicable engines, perform a relative compression test to confirm timing integrity.",
+        "why_it_matters": "A cam/crank offset outside tolerance is the direct cause of this fault and confirms whether timing has jumped before any mechanical disassembly is required.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Cam/crank offset is within manufacturer specification.",
+        "expected_abnormal_hint": "Offset is outside tolerance, indicating timing has moved or jumped.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.13, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-6687-02",
+        "title": "Inspect cam and crank sensor signals with oscilloscope",
+        "description": "Capture both CMP and CKP waveforms simultaneously. Verify correct phase relationship between the two signals against the reference pattern.",
+        "why_it_matters": "Comparing both waveforms simultaneously shows if one sensor has a hardware fault versus a true mechanical timing deviation, avoiding unnecessary timing system repairs.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Both waveforms are clean and the phase relationship matches the reference pattern.",
+        "expected_abnormal_hint": "Phase offset is incorrect or one waveform shows dropouts or irregular pattern.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-6687-03",
+        "title": "Check sensor mounting and wiring for both CMP and CKP",
+        "description": "Inspect both camshaft and crankshaft position sensors for correct mounting, gap, and harness condition.",
+        "why_it_matters": "A misaligned or damaged sensor at either location can create an apparent synchronisation fault when the actual timing is correct.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Both sensors are correctly mounted, within air gap specification, and wiring is undamaged.",
+        "expected_abnormal_hint": "A sensor is loose, incorrectly gapped, or its harness shows damage.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-6687-04",
+        "title": "Review timing chain or belt condition",
+        "description": "If accessible, inspect the timing chain tensioner slack or belt condition. Note any abnormal rattling at idle that could indicate chain stretch.",
+        "why_it_matters": "A stretched or jumped timing chain is the root mechanical cause of cam/crank offset and must be corrected before sensor replacement to avoid repeat failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Chain tension is within specification; no abnormal rattle at idle.",
+        "expected_abnormal_hint": "Excessive chain slack, audible rattling, or stretched belt found.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Camshaft position sensor", "Timing chain or belt"]
+  },
+  {
+    "fault_code": 7044,
+    "sub_code": 8,
+    "description": "Battery voltage below minimum for start",
+    "fault_family": "Electrical Sensors",
+    "severity": "medium",
+    "notes": "Load-test the battery under cranking conditions. A rested battery may read acceptable voltage but collapse during cranking if internal resistance is high.",
+    "common_causes": [
+      "Weak or failed battery",
+      "Parasitic draw or charging fault",
+      "Poor connection at battery or ground"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-7044-01",
+        "title": "Load-test the battery under cranking conditions",
+        "description": "Perform a battery load test using a battery tester or by monitoring voltage during a crank attempt. Record open-circuit voltage and voltage during cranking.",
+        "why_it_matters": "A battery can show acceptable resting voltage but fail under the high current demand of cranking, making a load test the only definitive battery test.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Battery maintains voltage above minimum (typically 9.6 V) throughout the crank cycle.",
+        "expected_abnormal_hint": "Battery voltage collapses below minimum during cranking or fails the load test.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-7044-02",
+        "title": "Check alternator charging voltage and output",
+        "description": "With engine running, measure voltage at the battery terminals and record charging voltage at idle and at 2000 rpm.",
+        "why_it_matters": "If the alternator is undercharging, the battery will discharge during use and will not recover between starts, causing progressive voltage decline.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Charging voltage is within specification (typically 13.8–14.4 V) at both speeds.",
+        "expected_abnormal_hint": "Voltage is below or above specification, or does not rise from resting voltage when engine runs.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-7044-03",
+        "title": "Inspect battery cables and ground connections",
+        "description": "Inspect both positive and negative battery cables, battery terminals, and the engine/chassis ground strap connections for corrosion and looseness.",
+        "why_it_matters": "High resistance at a battery terminal or ground connection reduces available voltage to the starter under load, causing apparent low-voltage events from an otherwise healthy battery.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All connections are clean, tight, and free of corrosion.",
+        "expected_abnormal_hint": "Corrosion, looseness, or green oxidation found at any battery or ground connection.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-7044-04",
+        "title": "Test for parasitic draw with engine off",
+        "description": "With ignition off and all accessories disconnected, measure current draw between the negative battery terminal and the cable using a clamp ammeter.",
+        "why_it_matters": "A parasitic current drain above the normal sleep-mode draw will flatten the battery overnight, causing a low-voltage fault on the next start.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Parasitic draw drops to below 50 mA within 10 minutes of ignition-off.",
+        "expected_abnormal_hint": "Draw remains above 50 mA indicating an active circuit that should have powered off.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Battery", "Starter motor", "Alternator"]
+  },
+  {
+    "fault_code": 7182,
+    "sub_code": 5,
+    "description": "Starter motor does not engage or slow cranking speed",
+    "fault_family": "Electrical Sensors",
+    "severity": "high",
+    "notes": "Confirm battery is charged before testing starter. A weak battery is often misdiagnosed as a starter fault.",
+    "common_causes": [
+      "Low battery or poor connection",
+      "Starter solenoid or motor failure",
+      "Mechanical binding or flywheel damage"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-7182-01",
+        "title": "Verify battery voltage during cranking attempt",
+        "description": "Monitor battery voltage during a crank attempt. Record both resting voltage and voltage under cranking load.",
+        "why_it_matters": "Slow cranking caused by a weak battery is the most common false diagnosis of starter failure; confirming battery condition first prevents unnecessary starter replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Battery maintains voltage above minimum threshold throughout crank attempt.",
+        "expected_abnormal_hint": "Battery voltage drops excessively low during cranking, indicating insufficient power supply rather than a starter fault.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.07 }
+      },
+      {
+        "id": "CHK-7182-02",
+        "title": "Check starter relay and solenoid operation",
+        "description": "Verify the starter relay clicks when the ignition is engaged. Check for B+ voltage at the starter solenoid S terminal during cranking.",
+        "why_it_matters": "If the solenoid does not receive the crank signal voltage, the fault is upstream (relay, switch, or wiring) rather than in the starter motor itself.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Relay clicks and solenoid S terminal receives correct voltage during crank.",
+        "expected_abnormal_hint": "No relay click, or no voltage at S terminal during crank attempt.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-7182-03",
+        "title": "Inspect starter mounting and ring gear engagement",
+        "description": "Visually inspect the starter nose and ring gear for physical damage. Check for unusual grinding noise during crank attempts.",
+        "why_it_matters": "Damaged ring gear teeth cause the starter pinion to skip engagement, creating a grinding sound and preventing the engine from cranking even though the starter motor operates.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Ring gear teeth are intact; starter engages smoothly without grinding.",
+        "expected_abnormal_hint": "Chipped or missing ring gear teeth, or grinding noise during engagement.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.10, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-7182-04",
+        "title": "Measure voltage drop at starter motor terminals",
+        "description": "During a crank attempt, measure voltage drop across the positive cable (B+ to starter terminal) and across the ground path.",
+        "why_it_matters": "High voltage drop across starter cables indicates resistance that reduces motor power, causing slow cranking from an otherwise healthy starter and battery.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Voltage drop across positive and negative cables is under 0.5 V each.",
+        "expected_abnormal_hint": "Voltage drop exceeds 0.5 V on either cable, indicating high resistance in the power path.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Starter motor", "Starter solenoid", "Battery cables"]
+  },
+  {
+    "fault_code": 7356,
+    "sub_code": 12,
+    "description": "Coolant flow rate below expected",
+    "fault_family": "Cooling System",
+    "severity": "medium",
+    "notes": "Flow issues are often caused by water pump impeller slip or thermostat restriction. Physical flow testing is the most reliable diagnostic.",
+    "common_causes": [
+      "Water pump impeller wear or failure",
+      "Restriction in cooling circuit",
+      "Thermostat not opening fully"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-7356-01",
+        "title": "Check coolant flow at radiator outlet or heater core",
+        "description": "With engine at normal operating temperature, feel and compare flow rate at the upper radiator hose and heater core return. Both should feel warm with strong circulation.",
+        "why_it_matters": "Weak or no flow at the radiator outlet with engine up to temperature confirms a pump or restriction issue and distinguishes from a thermostat-only fault.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Strong, consistent coolant flow felt at both radiator outlet and heater core return.",
+        "expected_abnormal_hint": "Weak or no perceptible flow at radiator outlet or heater core; one is notably colder.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-7356-02",
+        "title": "Inspect water pump impeller and drive belt or coupling",
+        "description": "Check the water pump for excessive shaft play, a seized or slipping drive belt, and any sign of impeller corrosion or erosion by removing the pump if required.",
+        "why_it_matters": "An impeller that has corroded away or slips on its shaft provides minimal pumping action, causing low flow without any external leak or visible blockage.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Pump shaft has no play; drive belt or coupling is tight; impeller is intact.",
+        "expected_abnormal_hint": "Shaft play present, belt slipping or broken, or impeller blades corroded or detached.",
+        "impact_rules": { "normal": -0.07, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-7356-03",
+        "title": "Verify thermostat opens fully at operating temperature",
+        "description": "Monitor coolant temperature at the thermostat outlet housing using an infrared thermometer. Confirm the outlet temperature rises once the engine exceeds thermostat opening temperature.",
+        "why_it_matters": "A thermostat that opens only partially restricts flow through the radiator circuit, reducing total system flow capacity even if the pump is working correctly.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Thermostat outlet temperature rises sharply at rated opening temperature and stabilises.",
+        "expected_abnormal_hint": "Outlet temperature rises slowly or remains below operating temperature despite the engine being warm.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-7356-04",
+        "title": "Pressure-test and flow-test the cooling circuit",
+        "description": "Run a cooling system pressure test to identify leaks and perform a flow test if equipment is available to quantify flow at rated pump speed.",
+        "why_it_matters": "A restriction from scale buildup, a kinked hose, or a collapsed liner can reduce flow rate significantly without any visible external symptom.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "System holds pressure; flow rate meets specification if tested.",
+        "expected_abnormal_hint": "Pressure drops during hold or flow rate is measurably below specification.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Water pump", "Thermostat", "Coolant hose"]
+  },
+  {
+    "fault_code": 7821,
+    "sub_code": 0,
+    "description": "EGR valve position not following commanded position",
+    "fault_family": "Exhaust Aftertreatment",
+    "severity": "medium",
+    "notes": "Carbon buildup is the most common cause. Cleaning the valve is often sufficient before considering replacement.",
+    "common_causes": [
+      "EGR valve sticking due to carbon buildup",
+      "Actuator or position sensor fault",
+      "Vacuum or pneumatic supply issue"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-7821-01",
+        "title": "Command EGR valve and observe position response via service tool",
+        "description": "Using the service tool actuator test, command the EGR valve to 0%, 50%, and 100% and observe the position feedback signal.",
+        "why_it_matters": "If the valve physically moves but the ECM reports it as not following command, the fault is in the position sensor. If the valve does not move, the fault is mechanical or actuator-related.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Valve position feedback matches commanded position within 5% at all commanded positions.",
+        "expected_abnormal_hint": "Feedback does not track command, or valve does not move when commanded.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-7821-02",
+        "title": "Inspect EGR valve body for carbon buildup and free movement",
+        "description": "Remove the EGR valve and manually check the valve disc for free movement and carbon deposits on the seat and bore.",
+        "why_it_matters": "Carbon deposits prevent the valve from seating fully or moving freely, creating position deviations that do not indicate a failed valve or actuator.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Valve disc moves freely from fully open to closed without sticking.",
+        "expected_abnormal_hint": "Valve disc is sticky, stiff, or has significant carbon deposits on seat or bore.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.10, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-7821-03",
+        "title": "Check vacuum or pneumatic supply to EGR actuator",
+        "description": "For vacuum-actuated EGR, measure supply vacuum at the actuator port. For electronic, check actuator power and ground circuits.",
+        "why_it_matters": "Insufficient vacuum or missing power supply prevents the actuator from developing full stroke, causing commanded position to not be reached even with a mechanically sound valve.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Vacuum or electrical supply is within specification at the actuator.",
+        "expected_abnormal_hint": "Vacuum is below specification or electrical supply is absent or incorrect.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-7821-04",
+        "title": "Verify EGR position sensor reading and signal",
+        "description": "Check the position sensor signal voltage at the commanded open and closed positions. Verify it changes linearly with valve position.",
+        "why_it_matters": "A faulty position sensor sends incorrect position feedback to the ECM, making the valve appear to not track commands when physically it is functioning correctly.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Signal voltage changes linearly across the valve travel range.",
+        "expected_abnormal_hint": "Signal is stuck, jumps erratically, or does not correspond to actual valve position.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["EGR valve", "EGR valve actuator", "EGR cooler"]
+  },
+  {
+    "fault_code": 8194,
+    "sub_code": 3,
+    "description": "Injector delivery deviation on one or more cylinders",
+    "fault_family": "Fuel System",
+    "severity": "high",
+    "notes": "Run an injector balance test first. A single faulty injector is far more common than a multi-cylinder issue.",
+    "common_causes": [
+      "Faulty or dirty injector",
+      "Rail pressure fluctuation",
+      "Electrical fault to injector circuit"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-8194-01",
+        "title": "Run injector balance or contribution test",
+        "description": "Use the service tool injector cut-out test or contribution test to identify which cylinder(s) are deviating from the expected contribution.",
+        "why_it_matters": "The contribution test directly identifies the faulty cylinder, limiting the repair to one or two injectors rather than requiring a full injector set replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All cylinders show contribution within the allowed balance range.",
+        "expected_abnormal_hint": "One or more cylinders show high or low contribution outside the balance tolerance.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.13, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-8194-02",
+        "title": "Check injector electrical connections and harness",
+        "description": "Inspect the injector harness connector at each identified faulty cylinder for corrosion, water ingress, and terminal seating.",
+        "why_it_matters": "A high-resistance connection at the injector solenoid changes the drive current, altering injection pulse duration and causing delivery deviation that mimics a mechanical injector fault.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All connectors are clean, dry, and fully seated.",
+        "expected_abnormal_hint": "Corrosion, moisture, or unseated terminal found at suspect cylinder injector connector.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-8194-03",
+        "title": "Measure rail pressure stability during fuelling",
+        "description": "Log rail pressure over a fuelling event and check for pressure oscillations or droops that could alter injection timing for all cylinders.",
+        "why_it_matters": "Rail pressure instability affects all cylinders simultaneously. If one cylinder shows deviation but rail pressure is unstable, the pump or rail pressure regulator may be the root cause.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Rail pressure is stable within ±5% of commanded setpoint during fuelling events.",
+        "expected_abnormal_hint": "Rail pressure oscillates or drops more than 5% below setpoint during injection events.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-8194-04",
+        "title": "Inspect for fuel in oil or coolant",
+        "description": "Check the oil dipstick for a fuel dilution odour and check the coolant for signs of fuel contamination.",
+        "why_it_matters": "Fuel leakback into the oil or coolant from a failed injector tip seal indicates injector failure beyond fuel delivery deviation alone, and escalates the repair urgency.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Oil and coolant have no fuel odour or appearance change.",
+        "expected_abnormal_hint": "Oil smells of fuel, appears thinned, or coolant has fuel contamination.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Fuel injector", "Injector harness", "Fuel rail"]
+  },
+  {
+    "fault_code": 8455,
+    "sub_code": 10,
+    "description": "Engine derate active due to protection logic",
+    "fault_family": "Engine Protection",
+    "severity": "critical",
+    "notes": "This code is a symptom of multiple underlying active faults. Always read all active and historical fault codes before proceeding. The derate will persist until the root cause is resolved.",
+    "common_causes": [
+      "Multiple active fault codes triggering protection derate",
+      "Overtemperature or overpressure condition",
+      "Aftertreatment or emissions system fault"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-8455-01",
+        "title": "Read all active and inactive fault codes",
+        "description": "Download the full fault code list from the ECM using the service tool. Note the active codes, their SPN/FMI, and their occurrence timestamps.",
+        "why_it_matters": "The derate code itself does not identify the root cause; only the companion active fault codes reveal the specific system that triggered the protection logic.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No other active fault codes present; inactive codes are all from the distant past.",
+        "expected_abnormal_hint": "One or more additional active codes are present that can be mapped to a specific system failure.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.13, "inconclusive": -0.03, "not_checked": -0.07 }
+      },
+      {
+        "id": "CHK-8455-02",
+        "title": "Check coolant, oil, and exhaust temperatures",
+        "description": "Review current and peak coolant temperature, oil temperature, and exhaust temperature using service tool live data and the data logger.",
+        "why_it_matters": "An overtemperature in any of these systems directly triggers protection derate. Identifying which parameter exceeded its limit points to the specific system at fault.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All temperature parameters are within normal operating ranges.",
+        "expected_abnormal_hint": "One or more temperature readings are at or above the protection activation threshold.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-8455-03",
+        "title": "Review boost pressure and rail pressure readings",
+        "description": "Check current and logged boost pressure and rail pressure values for exceedance or shortfall relative to commanded setpoints.",
+        "why_it_matters": "Low boost or rail pressure conditions can trigger a protection derate independently of temperature faults, and identifying which parameter is out of range narrows the root cause.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Boost and rail pressure are within commanded range during normal operation.",
+        "expected_abnormal_hint": "Boost or rail pressure exceeds or falls short of the commanded setpoint by more than the allowed deviation.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-8455-04",
+        "title": "Verify aftertreatment system status",
+        "description": "Check DPF soot load, SCR efficiency, and DEF level via service tool to determine if an aftertreatment fault is driving the derate.",
+        "why_it_matters": "Aftertreatment-related derates are the most common category of engine protection events on modern engines and are often addressable without hardware replacement.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "All aftertreatment parameters are within normal range and no emissions-related faults are active.",
+        "expected_abnormal_hint": "DPF soot load is high, SCR efficiency is below threshold, or DEF level is critically low.",
+        "impact_rules": { "normal": -0.04, "abnormal": 0.08, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": []
+  },
+  {
+    "fault_code": 8712,
+    "sub_code": 6,
+    "description": "Ambient air pressure sensor out of range",
+    "fault_family": "Electrical Sensors",
+    "severity": "low",
+    "notes": "Ambient pressure sensor faults are typically low-priority but can affect altitude compensation for fuel and boost calculations. Confirm the sensor port is not blocked by mud or paint.",
+    "common_causes": [
+      "Sensor fault or drift",
+      "Wiring or connector issue",
+      "Blocked or damaged sensor port"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-8712-01",
+        "title": "Compare sensor reading to barometric reference",
+        "description": "At key-on with engine off, compare the ambient pressure sensor reading to a known barometric pressure (weather station, phone app, or reference sensor) adjusted for altitude.",
+        "why_it_matters": "If the sensor reading closely matches barometric pressure at engine-off, the fault is intermittent or electrical rather than a persistent sensor failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Sensor reading is within ±3% of the altitude-corrected barometric reference.",
+        "expected_abnormal_hint": "Sensor reading differs significantly from barometric reference or is pegged at a fixed value.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-8712-02",
+        "title": "Inspect sensor body and wiring for damage",
+        "description": "Examine the ambient pressure sensor mounting location and wiring for heat damage, vibration wear, corrosion, and connector seating.",
+        "why_it_matters": "The ambient sensor is often mounted in an exposed location susceptible to heat and vibration, making wiring damage more common than sensor element failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Sensor body is undamaged; wiring and connector are intact and properly routed.",
+        "expected_abnormal_hint": "Sensor body is cracked or connector is corroded or unseated.",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.09, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-8712-03",
+        "title": "Check sensor port for blockage",
+        "description": "Visually inspect the sensor pressure port and any associated tubing for blockage by mud, paint overspray, or insect nesting material.",
+        "why_it_matters": "A blocked sensor port isolates the sensor from atmospheric pressure, causing it to read the trapped pressure inside the port rather than actual ambient pressure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Sensor port is clear with no obstructions.",
+        "expected_abnormal_hint": "Port is blocked by mud, debris, paint, or other material.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-8712-04",
+        "title": "Verify supply voltage and signal output at sensor connector",
+        "description": "Measure the 5 V reference supply and signal voltage at the sensor connector using a multimeter.",
+        "why_it_matters": "Absent or incorrect supply voltage causes the sensor output to go out of range, confirming the ECM or wiring is the fault source rather than the sensor.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "5 V reference is present and signal voltage corresponds to current altitude-adjusted pressure.",
+        "expected_abnormal_hint": "Reference voltage is absent, out of range, or signal does not correspond to expected pressure.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Ambient pressure sensor", "Sensor harness"]
+  },
+  {
+    "fault_code": 8923,
+    "sub_code": 2,
+    "description": "Fuel filter restriction or water-in-fuel detected",
+    "fault_family": "Fuel System",
+    "severity": "medium",
+    "notes": "Always drain the water separator before further diagnosis. Water-in-fuel can cause injector damage if not addressed promptly.",
+    "common_causes": [
+      "Clogged fuel filter",
+      "Water in fuel",
+      "Fuel contamination or algae growth"
+    ],
+    "evidence_checks": [
+      {
+        "id": "CHK-8923-01",
+        "title": "Check filter restriction gauge or delta-P reading",
+        "description": "Read the fuel filter differential pressure gauge or service tool restriction value. Record the reading against the filter replacement threshold.",
+        "why_it_matters": "Confirming that the filter delta-P exceeds the replacement threshold directly justifies filter replacement and ensures the fault is not from a sensor error.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Delta-P is below the filter replacement threshold.",
+        "expected_abnormal_hint": "Delta-P exceeds the replacement threshold, confirming filter restriction.",
+        "impact_rules": { "normal": -0.08, "abnormal": 0.12, "inconclusive": -0.03, "not_checked": -0.06 }
+      },
+      {
+        "id": "CHK-8923-02",
+        "title": "Drain and inspect water separator for water content",
+        "description": "Open the water separator drain and collect a sample in a clear container. Inspect for visible water globules at the bottom of the sample.",
+        "why_it_matters": "Water accumulation in the fuel system is a direct threat to injector and pump longevity. Draining and measuring the volume of water determines the severity of contamination.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "No water or only trace moisture found in the drained sample.",
+        "expected_abnormal_hint": "Significant water content found in sample (visible separation layer).",
+        "impact_rules": { "normal": -0.06, "abnormal": 0.11, "inconclusive": -0.03, "not_checked": -0.05 }
+      },
+      {
+        "id": "CHK-8923-03",
+        "title": "Verify fuel quality from the tank",
+        "description": "Draw a sample directly from the fuel tank and inspect for sediment, algae, water, or discolouration.",
+        "why_it_matters": "If the bulk fuel is contaminated, replacing only the filter is a temporary fix. Identifying tank contamination prompts a tank cleaning or fuel source change to prevent repeat failure.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Fuel is clear, clean, and consistent in colour with no visible contamination.",
+        "expected_abnormal_hint": "Sediment, algae growth, cloudiness, or water layer present in tank sample.",
+        "impact_rules": { "normal": -0.05, "abnormal": 0.09, "inconclusive": -0.02, "not_checked": -0.04 }
+      },
+      {
+        "id": "CHK-8923-04",
+        "title": "Inspect pre- and post-filter fuel pressure",
+        "description": "Measure fuel pressure on both sides of the primary filter to quantify the restriction and confirm the filter is the source of the pressure drop.",
+        "why_it_matters": "A large pressure differential across the filter confirms the filter is the restriction source. If pre-filter pressure is also low, a supply or tank issue exists upstream.",
+        "expected_input_type": "select_with_note",
+        "expected_normal_hint": "Pre- and post-filter pressures meet specification with an acceptable delta-P.",
+        "expected_abnormal_hint": "Large pressure drop across the filter or pre-filter pressure is also below specification.",
+        "impact_rules": { "normal": -0.03, "abnormal": 0.07, "inconclusive": -0.02, "not_checked": -0.03 }
+      }
+    ],
+    "related_parts": ["Fuel filter", "Fuel water separator"]
+  }
+]

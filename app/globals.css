@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Full light theme – optimised for field/sunny use and WCAG 2.1 AA contrast */
+html {
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+}
+
+.sf-display {
+  font-family: var(--font-display), ui-serif, Georgia, Cambria, "Times New Roman",
+    Times, serif;
+  letter-spacing: -0.01em;
+}
+
+html,
+body {
+  @apply bg-slate-50 text-slate-900 text-base antialiased;
+  line-height: 1.5;
+}
+
+/* Links – high contrast on light */
+a {
+  @apply text-brand-600 hover:text-brand-700 underline underline-offset-2;
+}
+
+/* Focus visible for accessibility (keyboard/screen readers) – do not remove */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+  @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-slate-50;
+}
+
+button {
+  @apply outline-none;
+}
+
+/* Inputs – legible placeholder, border, and text (AA contrast) */
+input,
+select,
+textarea {
+  @apply border-slate-300 bg-white text-slate-900;
+}
+
+input::placeholder,
+textarea::placeholder {
+  @apply text-slate-500;
+}
+
+/* Basic layout helpers */
+.page-container {
+  @apply mx-auto w-full max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 lg:px-8;
+}
+

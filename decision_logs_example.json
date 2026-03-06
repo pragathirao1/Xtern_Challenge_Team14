@@ -1,0 +1,218 @@
+[
+  {
+    "timestamp": "2026-03-05T08:04:11Z",
+    "agent_id": "sub_agent_triage_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "vehicle_id": "VH-3847",
+      "engine_model": "ISX15",
+      "spn": 3251,
+      "fmi": 0,
+      "technician_notes": "DPF warning light active. Engine entered derate mode at highway speed. Customer reports reduced acceleration and exhaust brake disabled.",
+      "source_mode": "fault_code"
+    },
+    "output": {
+      "fault_family": "Aftertreatment",
+      "severity": "High",
+      "description": "SPN 3251 FMI 0 indicates DPF differential pressure above normal operating range. Likely soot accumulation blocking passive or active regeneration cycles.",
+      "hypotheses": [
+        { "label": "DPF soot accumulation — active regeneration failure", "likelihood": "high" },
+        { "label": "DPF differential pressure sensor fault", "likelihood": "medium" },
+        { "label": "Exhaust backpressure restriction upstream of DPF", "likelihood": "low" }
+      ],
+      "evidence_checks_requested": [
+        "Measure DPF differential pressure at idle and 1800 RPM",
+        "Check DPF soot load percentage via service tool",
+        "Inspect DPF inlet temperature sensor reading",
+        "Review recent regeneration event history"
+      ],
+      "triage_summary": "Active fault code indicates DPF soot overload. Primary hypothesis is failed active regeneration. Evidence collection needed before repair decision."
+    },
+    "confidence": 0.72
+  },
+
+  {
+    "timestamp": "2026-03-05T08:17:44Z",
+    "agent_id": "sub_agent_evidence_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "checklist_item_id": "dpf_diff_pressure_check",
+      "requested_data": "DPF differential pressure reading at idle and 1800 RPM",
+      "technician_input": "Idle: 4.2 kPa. At 1800 RPM: 11.8 kPa. Service tool reports soot load at 94%.",
+      "observation_status": "abnormal"
+    },
+    "output": {
+      "finding": "DPF differential pressure critically elevated. Soot load at 94% confirms active regeneration has not completed successfully.",
+      "updated_hypothesis": "DPF soot accumulation — active regeneration failure confirmed as primary cause.",
+      "confidence_delta": "+0.14",
+      "next_check": "Verify inlet temperature sensor reading and review regen event log."
+    },
+    "confidence": 0.86
+  },
+
+  {
+    "timestamp": "2026-03-05T08:24:09Z",
+    "agent_id": "sub_agent_evidence_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "checklist_item_id": "regen_history_review",
+      "requested_data": "Recent regeneration event history from ECM",
+      "technician_input": "Last successful regen was 18 days ago. Three failed forced regen attempts in past 72 hours. Inlet temp sensor reading 487°F during last attempt — below the 1100°F threshold required.",
+      "observation_status": "abnormal"
+    },
+    "output": {
+      "finding": "Three consecutive failed forced regen attempts and inlet temperature below regeneration threshold confirm active regen system failure. Likely cause: injector doser failure or inlet temperature sensor fault preventing regen initiation.",
+      "updated_hypothesis": "DPF soot accumulation due to repeated active regeneration failure — doser injector or inlet temp sensor malfunction.",
+      "confidence_delta": "+0.08",
+      "recommended_action": "Inspect doser injector for fouling or failure. Verify inlet temperature sensor calibration."
+    },
+    "confidence": 0.91
+  },
+
+  {
+    "timestamp": "2026-03-05T08:31:55Z",
+    "agent_id": "sub_agent_parts_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "fault_family": "Aftertreatment",
+      "confirmed_hypothesis": "DPF soot accumulation — active regeneration failure due to doser injector or inlet temp sensor",
+      "current_confidence": 0.91,
+      "vehicle_id": "VH-3847",
+      "engine_model": "ISX15"
+    },
+    "output": {
+      "candidate_parts": [
+        {
+          "part_id": "P-DPF-ISX15-001",
+          "name": "DPF Filter Assembly — ISX15",
+          "availability": "In Stock",
+          "eta_days": 0,
+          "reason": "Soot load at 94% — filter may require replacement if forced regen fails post-doser repair"
+        },
+        {
+          "part_id": "P-DOSER-ISX-002",
+          "name": "DEF Doser Injector Assembly",
+          "availability": "In Stock",
+          "eta_days": 0,
+          "reason": "Primary suspect for repeated regen failure — injector fouling or failure prevents regen initiation"
+        },
+        {
+          "part_id": "P-TEMP-SENSOR-003",
+          "name": "DPF Inlet Temperature Sensor",
+          "availability": "In Stock",
+          "eta_days": 0,
+          "reason": "Inlet temperature below threshold during regen — sensor may be faulty or misreading"
+        }
+      ],
+      "backorder_risk": "Low",
+      "recommendation_level": "Replace",
+      "escalation_note": "Warranty check required: DPF assembly replacement is an emissions system component and triggers OEM warranty review."
+    },
+    "confidence": 0.91
+  },
+
+  {
+    "timestamp": "2026-03-05T08:33:22Z",
+    "agent_id": "sub_agent_escalation_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "proposed_action": "Replace DPF Filter Assembly and DEF Doser Injector",
+      "current_confidence": 0.91,
+      "warranty_impact": true,
+      "emissions_system": true,
+      "estimated_cost": 3200,
+      "technician_id": "tech-003",
+      "escalation_triggers": [
+        "Emissions system component replacement (DPF assembly)",
+        "Estimated repair cost exceeds $2,500 threshold",
+        "Warranty-eligible engine model (ISX15 within coverage period)"
+      ]
+    },
+    "output": {
+      "action": "Execution blocked. Escalated to human supervisor for approval.",
+      "reason": "Three rules triggered: (1) emissions-related part replacement, (2) cost threshold exceeded, (3) warranty coverage active. Automated repair initiation prohibited until named human supervisor approves.",
+      "approval_packet": {
+        "order_summary": "VH-3847 — ISX15 DPF failure, soot overload, doser injector suspected",
+        "confidence": 0.91,
+        "cost_estimate": 3200,
+        "hypotheses": ["DPF soot accumulation — active regeneration failure due to doser injector or inlet temp sensor"],
+        "evidence_completion_pct": 87,
+        "abnormal_findings": 2
+      }
+    },
+    "confidence": 0.99
+  },
+
+  {
+    "timestamp": "2026-03-05T09:10:47Z",
+    "agent_id": "human_supervisor_mwilliams",
+    "inputs": {
+      "review_request": "Approve replacement of DPF Filter Assembly and DEF Doser Injector for SO-2026-0051",
+      "order_id": "SO-2026-0051",
+      "vehicle_id": "VH-3847",
+      "technician": "James Rao (tech-003)",
+      "confidence_presented": 0.91,
+      "estimated_cost_presented": 3200,
+      "ai_summary_reviewed": true
+    },
+    "output": {
+      "action": "Approved",
+      "approval_status": "Approved",
+      "new_order_status": "In Progress",
+      "human_notes": "Reviewed differential pressure readings and failed regen history. Diagnosis consistent with doser injector failure. Approved doser replacement first; DPF replacement authorised only if forced regen fails post-repair. Warranty claim form to be submitted by EOD.",
+      "supervisor_id": "mwilliams"
+    },
+    "confidence": 1.0
+  },
+
+  {
+    "timestamp": "2026-03-05T11:45:03Z",
+    "agent_id": "sub_agent_ccc_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "complaint_source": "symptom_summary",
+      "symptom_summary": "DPF warning active, engine in derate mode, reduced power and exhaust brake disabled",
+      "spn": 3251,
+      "fmi": 0,
+      "confirmed_hypothesis": "DPF soot accumulation — active regeneration failure due to doser injector malfunction",
+      "confidence": 0.91,
+      "approval_status": "Approved",
+      "parts_used": ["P-DOSER-ISX-002"],
+      "final_repair_action": "Replaced DEF doser injector assembly. Performed forced DPF regeneration — completed successfully. Post-repair differential pressure: 1.9 kPa at 1800 RPM. Soot load reset to 4%.",
+      "repair_time_hours": 3.5,
+      "technician_final_notes": "Doser injector was heavily fouled. No mechanical damage to DPF. Post-regen values within spec. DPF assembly replacement not required.",
+      "evidence_abnormal_findings": ["DPF differential pressure 11.8 kPa at 1800 RPM", "Soot load 94%", "Three failed forced regen attempts in 72 hours"]
+    },
+    "output": {
+      "complaint": "Vehicle VH-3847 reported active DPF warning with engine derate, reduced power under load, and exhaust brake disabled. Active fault code SPN 3251 FMI 0 recorded. (Reported by operator; code logged via telematics.)",
+      "cause": "Root cause determined to be DEF doser injector fouling causing repeated active regeneration failure. DPF differential pressure confirmed at 11.8 kPa at 1800 RPM with soot load at 94%. Three consecutive forced regeneration attempts failed over 72 hours due to inlet temperature not reaching threshold — directly attributable to doser injector not delivering sufficient DEF during regen cycle.",
+      "correction": "Replaced DEF doser injector assembly (P-DOSER-ISX-002). Performed forced DPF regeneration post-replacement — regeneration completed successfully. Post-repair DPF differential pressure measured at 1.9 kPa at 1800 RPM; soot load reset to 4%. DPF filter assembly replacement was not required. Total repair time: 3.5 hours.",
+      "evidence_summary": "Supporting evidence included critically elevated DPF differential pressure (11.8 kPa at 1800 RPM), soot load at 94%, and three consecutive failed forced regeneration attempts. Inlet temperature sensor confirmed below regen threshold during all failed attempts. No structural DPF damage observed.",
+      "ccc_text": "Complaint: Vehicle VH-3847 reported active DPF warning with engine derate, reduced power under load, and exhaust brake disabled. Active fault code SPN 3251 FMI 0 recorded.\n\nCause: Root cause determined to be DEF doser injector fouling causing repeated active regeneration failure. DPF differential pressure confirmed at 11.8 kPa at 1800 RPM with soot load at 94%. Three consecutive forced regeneration attempts failed over 72 hours due to doser injector not delivering sufficient DEF during regen cycle.\n\nCorrection: Replaced DEF doser injector assembly. Forced DPF regeneration completed successfully post-replacement. Post-repair differential pressure: 1.9 kPa at 1800 RPM; soot load reset to 4%. Total repair time: 3.5 hours."
+    },
+    "confidence": 0.91
+  },
+
+  {
+    "timestamp": "2026-03-05T12:02:18Z",
+    "agent_id": "sub_agent_closeout_v1",
+    "inputs": {
+      "order_id": "SO-2026-0051",
+      "ccc_finalized": true,
+      "technician_reviewed": true,
+      "parts_used": ["P-DOSER-ISX-002"],
+      "repair_time_hours": 3.5,
+      "approval_reference": "human_supervisor_mwilliams — 2026-03-05T09:10:47Z"
+    },
+    "output": {
+      "action": "Order closed",
+      "new_order_status": "Closed",
+      "finalized_at": "2026-03-05T12:02:18Z",
+      "audit_trail_entries": 7,
+      "warranty_flag": true,
+      "warranty_note": "Warranty claim submission required. Approval by supervisor mwilliams on file.",
+      "summary": "Service order SO-2026-0051 completed. Doser injector replaced, DPF regen confirmed, vehicle returned to full operation. Full audit trail with 7 decision log entries retained."
+    },
+    "confidence": 1.0
+  }
+]
